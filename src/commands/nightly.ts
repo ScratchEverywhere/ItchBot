@@ -55,11 +55,16 @@ const platforms = createLookup({
     ...build("libretro", "Libretro", "Scratch Everywhere! Libretro Nightly"),
     aliases: ["retroarch"],
   },
-  pc: {
-    title: "PC Nightly Builds",
-    body:
-      `[Pick a PC build (Linux/Windows, per renderer)](${base}/nightly-pc/${branch})`,
-    aliases: ["windows", "linux"],
+  linux: build("pc", "Linux", "Scratch Everywhere! Linux Nightly"),
+  windows: build("pc", "Windows", "Scratch Everywhere! Windows Nightly"),
+  macos: {
+    title: "macOS Nightly Builds",
+    body: `Download the latest macOS nightly:\n- [Installer (.dmg)](${base}/nightly-pc/${branch}/${
+      encodeURIComponent("Scratch Everywhere! macOS Installer Nightly")
+    }.zip)\n- [App bundle (Universal)](${base}/nightly-pc/${branch}/${
+      encodeURIComponent("Scratch Everywhere! macOS Universal Nightly")
+    }.zip)`,
+    aliases: ["mac"],
   },
 });
 
