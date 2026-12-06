@@ -37,6 +37,19 @@ const platforms = createLookup({
     "Original Xbox",
     "Scratch Everywhere! Original Xbox Nightly",
   ),
+  xbox360: {
+    ...build("xbox360", "Xbox 360", "Scratch Everywhere! Xbox 360 Nightly"),
+    aliases: ["360"],
+  },
+  ubuntutouch: {
+    title: "Ubuntu Touch Nightly Builds",
+    body: `Download the latest Ubuntu Touch nightly:\n- [24.04 (arm64)](${base}/nightly-ut/${branch}/${
+      encodeURIComponent("Scratch Everywhere! Ubuntu Touch 24.04 Nightly")
+    }.zip)\n- [16.04 (armhf)](${base}/nightly-ut/${branch}/${
+      encodeURIComponent("Scratch Everywhere! Ubuntu Touch 16.04 Nightly")
+    }.zip)`,
+    aliases: ["ut", "ubuntu-touch"],
+  },
   webos: build("webos", "webOS", "Scratch Everywhere! webOS Nightly"),
   libretro: {
     ...build("libretro", "Libretro", "Scratch Everywhere! Libretro Nightly"),

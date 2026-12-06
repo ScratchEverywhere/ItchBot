@@ -20,6 +20,16 @@ const platforms = createLookup({
   psp: { title: "PSP", body: "`/scratch-psp/` on your memory stick" },
   ps4: { title: "PS4", body: "`/data/scratch-ps4/`" },
   xbox: { title: "Original Xbox", body: "`E:\\ScratchEverywhere\\`" },
+  xbox360: {
+    title: "Xbox 360",
+    body: "`scratch-everywhere-xbox360/` next to the `.xex` file",
+    aliases: ["360"],
+  },
+  ubuntutouch: {
+    title: "Ubuntu Touch",
+    body: "`/home/phablet/.local/share/scratch-everywhere/`",
+    aliases: ["ut", "ubuntu-touch"],
+  },
   webos: { title: "webOS", body: "`projects/`" },
   windows: {
     title: "Windows",
