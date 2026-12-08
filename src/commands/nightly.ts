@@ -2,68 +2,67 @@ import { defineCommand } from "../command.ts";
 import { config } from "../config.ts";
 import { createLookup } from "../lookup.ts";
 
-const base = `https://nightly.link/${config.githubRepo}/workflows`;
+const base = `https://nightly.link/${config.githubRepo}/workflows/nightly`;
 const branch = "main";
 
-const build = (workflow: string, platform: string, artifact: string) => ({
+const link = (label: string, artifact: string) =>
+  `[${label}](${base}/${branch}/${encodeURIComponent(artifact)}.zip)`;
+
+const build = (platform: string, artifact: string) => ({
   title: `${platform} Nightly Build`,
-  body:
-    `[Download the latest ${platform} nightly](${base}/nightly-${workflow}/${branch}/${
-      encodeURIComponent(artifact)
-    }.zip)`,
+  body: link(`Download the latest ${platform} nightly`, artifact),
+});
+
+const multi = (platform: string, links: [string, string][]) => ({
+  title: `${platform} Nightly Builds`,
+  body: `Download the latest ${platform} nightly:\n${
+    links.map(([label, artifact]) => `- ${link(label, artifact)}`).join("\n")
+  }`,
 });
 
 const platforms = createLookup({
-  "3ds": build("3ds", "3DS", "Scratch Everywhere! 3DS Nightly"),
+  "3ds": build("3DS", "Scratch Everywhere! 3DS Nightly"),
   nds: {
-    ...build("nds", "DS", "Scratch Everywhere! DS Nightly"),
+    ...build("DS", "Scratch Everywhere! DS Nightly"),
     aliases: ["ds"],
   },
-  wiiu: build("wiiu", "Wii U", "Scratch Everywhere! Wii U Nightly"),
-  wii: build("wii", "Wii", "Scratch Everywhere! Wii Nightly"),
+  wiiu: build("Wii U", "Scratch Everywhere! Wii U Nightly"),
+  wii: build("Wii", "Scratch Everywhere! Wii Nightly"),
   gamecube: {
-    ...build("gamecube", "GameCube", "Scratch Everywhere! GameCube Nightly"),
+    ...build("GameCube", "Scratch Everywhere! GameCube Nightly"),
     aliases: ["gc"],
   },
   switch: {
-    ...build("switch", "Switch", "Scratch Everywhere! Switch Nightly"),
+    ...build("Switch", "Scratch Everywhere! Switch Nightly"),
     aliases: ["nx"],
   },
-  vita: build("vita", "Vita", "Scratch Everywhere! Vita Nightly"),
-  psp: build("psp", "PSP", "Scratch Everywhere! PSP Nightly"),
-  ps4: build("ps4", "PS4", "Scratch Everywhere! PS4 Nightly"),
-  xbox: build(
-    "xbox",
-    "Original Xbox",
-    "Scratch Everywhere! Original Xbox Nightly",
-  ),
+  vita: build("Vita", "Scratch Everywhere! Vita Nightly"),
+  psp: build("PSP", "Scratch Everywhere! PSP Nightly"),
+  ps4: build("PS4", "Scratch Everywhere! PS4 Nightly"),
+  xbox: build("Original Xbox", "Scratch Everywhere! Original Xbox Nightly"),
   xbox360: {
-    ...build("xbox360", "Xbox 360", "Scratch Everywhere! Xbox 360 Nightly"),
+    ...build("Xbox 360", "Scratch Everywhere! Xbox 360 Nightly"),
     aliases: ["360"],
   },
   ubuntutouch: {
-    title: "Ubuntu Touch Nightly Builds",
-    body: `Download the latest Ubuntu Touch nightly:\n- [24.04 (arm64)](${base}/nightly-ut/${branch}/${
-      encodeURIComponent("Scratch Everywhere! Ubuntu Touch 24.04 Nightly")
-    }.zip)\n- [16.04 (armhf)](${base}/nightly-ut/${branch}/${
-      encodeURIComponent("Scratch Everywhere! Ubuntu Touch 16.04 Nightly")
-    }.zip)`,
+    ...multi("Ubuntu Touch", [
+      ["24.04 (arm64)", "Scratch Everywhere! Ubuntu Touch 24.04 Nightly"],
+      ["16.04 (armhf)", "Scratch Everywhere! Ubuntu Touch 16.04 Nightly"],
+    ]),
     aliases: ["ut", "ubuntu-touch"],
   },
-  webos: build("webos", "webOS", "Scratch Everywhere! webOS Nightly"),
+  webos: build("webOS", "Scratch Everywhere! webOS Nightly"),
   libretro: {
-    ...build("libretro", "Libretro", "Scratch Everywhere! Libretro Nightly"),
+    ...build("Libretro", "Scratch Everywhere! Libretro Nightly"),
     aliases: ["retroarch"],
   },
-  linux: build("pc", "Linux", "Scratch Everywhere! Linux Nightly"),
-  windows: build("pc", "Windows", "Scratch Everywhere! Windows Nightly"),
+  linux: build("Linux", "Scratch Everywhere! Linux Nightly"),
+  windows: build("Windows", "Scratch Everywhere! Windows Nightly"),
   macos: {
-    title: "macOS Nightly Builds",
-    body: `Download the latest macOS nightly:\n- [Installer (.dmg)](${base}/nightly-pc/${branch}/${
-      encodeURIComponent("Scratch Everywhere! macOS Installer Nightly")
-    }.zip)\n- [App bundle (Universal)](${base}/nightly-pc/${branch}/${
-      encodeURIComponent("Scratch Everywhere! macOS Universal Nightly")
-    }.zip)`,
+    ...multi("macOS", [
+      ["Installer (.dmg)", "Scratch Everywhere! macOS Installer Nightly"],
+      ["App bundle (Universal)", "Scratch Everywhere! macOS Universal Nightly"],
+    ]),
     aliases: ["mac"],
   },
 });
